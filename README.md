@@ -210,7 +210,7 @@ Pour les textures des Cases, l'idée etait d'avoir quelque chose de simple rappe
 
 # **Emprunt de Code**
 
-Les fichiers `Observer.java` et `Observable.java` ont été récuperés depuis `Conway.java`
+Les fichiers `Observer.java` et `Observable.java` ont été récuperés depuis `Conway.java` de Thibaut Balabonski
 
 # **Problèmes Rencontrés**
 
