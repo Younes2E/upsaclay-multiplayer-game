@@ -37,7 +37,7 @@ Ainsi, nous avons réalisé ce projet de plusieurs manières différentes, avec 
 Dans cette implémentation, la classe Plateau jouait à la fois le role de modele, de vue et de contrôleur. Les rôles n'étaient pas bien separé ce qui rendait le tout problématique.  
 
 
-![diagrammeAncien](data/readme/diagrammeAncien.png)
+![diagrammeAncien](data/images/readme/diagrammeAncien.png)
 
 Le joueur pouvait se déplacer en sélectionnant une action puis en appuyant sur les touches de son clavier pour se deplacer ou bien assecher une case. Pour récupérer les cases auxquelles le joueur pouvait se déplacer, on récupérait la case dans laquelle se trouve le joueur, ensuite la méthode Case.getCasesVoisinesDisponibles() renvoie un Array Case[4] contenant pour les quatre directions : Nord, Est, Ouest, Sud; la case correspondante. Si dans une des directions, il n'y a pas de case ou la case est submergé alors la valeur est ***null***.
 
@@ -118,7 +118,7 @@ public void keyPressed(KeyEvent e) {
 Cette nouvelle version apporte plusieurs changements, pour le joueur, on ne se déplace plus avec le clavier, mais avec la souris.
 Cependant, les plus gros changements resident dans l'organisation des classes.
 
-![diagrammeClasse](data/readme/diagrammeClasse.png)
+![diagrammeClasse](data/images/readme/diagrammeClasse.png)
 
 **Modele**
 
@@ -134,12 +134,12 @@ Un `Joueur` est caractérisé par un identifiant `id` allant de 0 à n-1 avec `n
 
 L'attribut `int [] nbCleArtefact` est un tableau de taille `Artefact.values().length` avec une valeur entière pour chaque Artefact. Ce tableau correspond au nombre de clés que l'on possède pour chaque artefact. Ainsi pour un artefact `Artefact a` on a `nbCleArtefact[a.ordinal()]` clés. Ce tableau fonctionne donc comme une HashMap avec `ordinal()` pour récupérer le code de hachage.
 
-![nbCleArtefact](data/readme/nbCleArtefact.png)
+![nbCleArtefact](data/images/readme/nbCleArtefact.png)
 
 L'attribut `boolean [] possedeArtefact` nous permet de la même manière de savoir si le `Joueur` possède un Artefact.  
 Ainsi un joueur peut avoir plusieurs clés pour déverrouiller un Artefact, mais il ne peut avoir qu'une seule fois chaque Artefact, c'est la raison pour laquelle, c'est un tableau de boolean, le choix binaire nous permet de capturer cet aspect.
 
-![possedeArtefact](data/readme/possedeArtefact.png)
+![possedeArtefact](data/images/readme/possedeArtefact.png)
 
 Une `Case` est soit une `CaseTemple` ou bien une `CaseOrdinaire` ou bien une `CaseHeliport`.  
 Toutes les `Cases` ont des coordonnées (`lig`, `col`), un ensemble `joueursCase` correspondant aux joueurs qui sont présents sur cette dernière, puis enfin un entier `niveauEau`, s'il vaut  `0` alors la case est `Normal`, si elle est supérieure ou égale à `Plateau.LIMIT_SUBMERGER` alors elle est `Submergée`, sinon elle est `Innondée`.  
